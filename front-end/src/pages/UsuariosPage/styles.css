@@ -1,0 +1,148 @@
+.usuarios-page {
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid rgba(220, 230, 235, 0.9);
+  border-radius: 24px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.usuarios-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.usuarios-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: #117d80;
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.usuarios-heading h1 {
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.usuarios-heading p {
+  margin-bottom: 0;
+}
+
+.usuarios-count {
+  flex: 0 0 auto;
+  padding: 9px 14px;
+  border-radius: 999px;
+  color: var(--color-blue);
+  background: #eaf4f7;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.usuarios-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.usuario-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.usuario-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(24, 165, 165, 0.45);
+  box-shadow: 0 10px 24px rgba(18, 52, 74, 0.07);
+}
+
+.usuario-avatar {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-blue), var(--color-teal));
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+
+.usuario-info {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.usuario-info strong {
+  overflow: hidden;
+  color: var(--color-navy);
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.usuario-info a,
+.usuario-telefone {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.usuario-info a:hover,
+.usuario-telefone:hover {
+  color: var(--color-blue);
+  text-decoration: underline;
+}
+
+.usuario-telefone {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.usuarios-list:empty::after {
+  padding: 32px 20px;
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
+  color: var(--color-muted);
+  content: "Nenhum usuário cadastrado.";
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .usuarios-page {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .usuarios-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .usuario-card {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .usuario-telefone {
+    width: 100%;
+    margin-left: 58px;
+  }
+}

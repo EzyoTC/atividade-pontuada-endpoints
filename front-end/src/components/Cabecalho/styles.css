@@ -1,0 +1,64 @@
+.site-header {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  background: linear-gradient(110deg, #12344a, #176b87);
+  box-shadow: 0 5px 24px rgba(18, 52, 74, 0.12);
+}
+
+.site-header header {
+  width: min(100% - 48px, 1120px);
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-brand {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 600px) {
+  .site-header header {
+    width: min(100% - 32px, 1120px);
+    min-height: 68px;
+  }
+
+  .site-header nav a {
+    min-height: 38px;
+    padding: 0 13px;
+  }
+}
