@@ -30,7 +30,7 @@ export default function UsuariosPage() {
       </div>
       <ul className='usuarios-list'>
           {usuarios.map(usuario => (
-            <li className='usuario-card' key={usuario.email}>
+            <li className='usuario-card' key={usuario.id || usuario.email}>
               <span className='usuario-avatar' aria-hidden='true'>
                 {usuario.nome?.charAt(0).toUpperCase()}
               </span>
@@ -38,9 +38,10 @@ export default function UsuariosPage() {
                 <strong>{usuario.nome}</strong>
                 <a href={`mailto:${usuario.email}`}>{usuario.email}</a>
               </div>
-              <a className='usuario-telefone' href={`tel:${usuario.telefone?.replace(/[^\d+]/g, '')}`}>
-                {usuario.telefone}
-              </a>
+              <div className='usuario-dados'>
+                <span>CPF: {usuario.cpf}</span>
+                <span>Endereço: {usuario.endereco}</span>
+              </div>
             </li>
           ))}
       </ul>

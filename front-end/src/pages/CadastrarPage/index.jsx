@@ -5,7 +5,8 @@ import './styles.css'
 export default function CadastrarPage() {
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
-  const [telefone, setTelefone] = useState('')
+  const [cpf, setCpf] = useState('')
+  const [endereco, setEndereco] = useState('')
   const [mensagem, setMensagem] = useState('')
   const [erro, setErro] = useState('')
 
@@ -15,10 +16,11 @@ export default function CadastrarPage() {
     setErro('')
 
     try {
-      await api.post('/usuarios', { nome, email, telefone })
+      await api.post('/usuarios', { nome, email, cpf, endereco })
       setNome('')
       setEmail('')
-      setTelefone('')
+      setCpf('')
+      setEndereco('')
       setMensagem('Usuário cadastrado com sucesso.')
     } catch (error) {
       console.error('Erro ao cadastrar usuário:', error)
@@ -56,15 +58,22 @@ export default function CadastrarPage() {
           value={email}
         />
 
-        <label htmlFor='telefone'>Telefone</label>
+        <label htmlFor='cpf'>CPF</label>
         <input
-          autoComplete='tel'
-          id='telefone'
-          onChange={event => setTelefone(event.target.value)}
-          placeholder='(71) 99123-4567'
+          id='cpf'
+          onChange={event => setCpf(event.target.value)}
+          placeholder='000.000.000-00'
           required
-          type='tel'
-          value={telefone}
+          value={cpf}
+        />
+
+        <label htmlFor='endereco'>Endereço</label>
+        <input
+          id='endereco'
+          onChange={event => setEndereco(event.target.value)}
+          placeholder='Ex.: Rua das Flores, 10'
+          required
+          value={endereco}
         />
 
         <button type='submit'>Cadastrar usuário</button>

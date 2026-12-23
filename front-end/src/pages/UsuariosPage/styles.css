@@ -95,22 +95,24 @@
   white-space: nowrap;
 }
 
-.usuario-info a,
-.usuario-telefone {
+.usuario-info a {
   color: var(--color-muted);
   font-size: 0.9rem;
   text-decoration: none;
 }
 
-.usuario-info a:hover,
-.usuario-telefone:hover {
+.usuario-info a:hover {
   color: var(--color-blue);
   text-decoration: underline;
 }
 
-.usuario-telefone {
+.usuario-dados {
+  display: grid;
   margin-left: auto;
-  white-space: nowrap;
+  gap: 4px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-align: right;
 }
 
 .usuarios-list:empty::after {
@@ -141,8 +143,9 @@
     padding: 15px;
   }
 
-  .usuario-telefone {
+  .usuario-dados {
     width: 100%;
     margin-left: 58px;
+    text-align: left;
   }
 }
