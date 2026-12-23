@@ -115,6 +115,14 @@
   text-align: right;
 }
 
+.produto-preco {
+  margin-left: auto;
+  color: var(--color-blue);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .usuarios-list:empty::after {
   padding: 32px 20px;
   border: 1px dashed var(--color-border);
@@ -147,5 +155,10 @@
     width: 100%;
     margin-left: 58px;
     text-align: left;
+  }
+
+  .produto-preco {
+    width: 100%;
+    margin-left: 58px;
   }
 }

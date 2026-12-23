@@ -17,6 +17,14 @@ const Usuarios = sequelize.define('Usuarios', {
     endereco: { type: DataTypes.STRING, allowNull: false }
 })
 
+// TABELA DE PRODUTOS.
+const Produtos = sequelize.define('Produtos', {
+    nome: { type: DataTypes.STRING, allowNull: false },
+    quantidade: { type: DataTypes.INTEGER, allowNull: false },
+    precoUnitario: { type: DataTypes.DECIMAL(10, 2), allowNull: false },
+    lote: { type: DataTypes.STRING, allowNull: false }
+})
+
 // CONFIGURAÇÕES PARA RODAR A API.
 const api = express()
 api.use(cors())
@@ -47,6 +55,27 @@ api.get('/usuarios', async (req, res) => {
         res.json(todosOsUsuarios)
     } catch (erro) {
         res.status(500).json({ mensagem: 'Erro ao buscar usuarios.' })
+    }
+})
+
+// CADASTRAR UM NOVO PRODUTO.
+api.post('/produtos', async (req, res) => {
+    try {
+        const { nome, quantidade, precoUnitario, lote } = req.body
+        await Produtos.create({ nome, quantidade, precoUnitario, lote })
+        res.status(201).json({ mensagem: 'Produto cadastrado com sucesso!' })
+    } catch (erro) {
+        res.status(400).json({ mensagem: 'Erro ao cadastrar produto.' })
+    }
+})
+
+// CONSULTAR TODOS OS PRODUTOS NO BANCO DE DADOS.
+api.get('/produtos', async (req, res) => {
+    try {
+        const todosOsProdutos = await Produtos.findAll()
+        res.json(todosOsProdutos)
+    } catch (erro) {
+        res.status(500).json({ mensagem: 'Erro ao buscar produtos.' })
     }
 })
 
