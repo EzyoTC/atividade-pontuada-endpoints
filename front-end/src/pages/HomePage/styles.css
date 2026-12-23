@@ -1,0 +1,67 @@
+.home-page {
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  padding: clamp(36px, 7vw, 80px);
+  border: 1px solid rgba(220, 230, 235, 0.8);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(24, 165, 165, 0.2), transparent 18rem),
+    linear-gradient(135deg, #fff 15%, #f7fbfc 100%);
+  box-shadow: var(--shadow-card);
+}
+
+.home-page::after {
+  position: absolute;
+  right: -70px;
+  bottom: -180px;
+  width: 410px;
+  height: 410px;
+  border: 1px solid rgba(23, 107, 135, 0.12);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.home-accent {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  margin-bottom: 24px;
+  padding: 8px 13px;
+  border: 1px solid rgba(24, 165, 165, 0.24);
+  border-radius: 999px;
+  color: #117d80;
+  background: rgba(24, 165, 165, 0.08);
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.home-page h1,
+.home-page p {
+  position: relative;
+  z-index: 1;
+}
+
+.home-page h1 {
+  max-width: 720px;
+}
+
+.home-page p {
+  max-width: 520px;
+  margin-bottom: 0;
+  font-size: 1.12rem;
+}
+
+@media (max-width: 600px) {
+  .home-page {
+    min-height: 300px;
+    padding: 32px 24px;
+    border-radius: 20px;
+  }
+
+  .home-page h1 br {
+    display: none;
+  }
+}
